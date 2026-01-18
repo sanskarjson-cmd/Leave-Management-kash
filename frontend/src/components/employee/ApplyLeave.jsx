@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import api from '../../services/api';
+import './EmployeeComponents.css';
 
 export default function ApplyLeave() {
   const [formData, setFormData] = useState({
@@ -37,28 +38,32 @@ export default function ApplyLeave() {
   };
 
   return (
-    <div className="bg-white rounded-lg shadow-md p-6">
-      <h2 className="text-2xl font-bold mb-6">Apply for Leave</h2>
-
+    <div className="apply-leave-container">
+      <div className="apply-leave-header">
+        <div className="apply-leave-icon">📝</div>
+        <h2 className="apply-leave-title">Apply for Leave</h2>
+        <p className="apply-leave-subtitle">Fill in the details below to submit your leave request</p>
+      </div>
+  
       {message.text && (
-        <div
-          className={`mb-4 p-4 rounded ${
-            message.type === 'success'
-              ? 'bg-green-100 text-green-700 border border-green-400'
-              : 'bg-red-100 text-red-700 border border-red-400'
-          }`}
-        >
-          {message.text}
+        <div className={`message-box message-${message.type}`}>
+          <span className="message-icon">
+            {message.type === 'success' ? '✅' : '⚠️'}
+          </span>
+          <span className="message-text">{message.text}</span>
         </div>
       )}
-
-      <form onSubmit={handleSubmit}>
-        <div className="mb-4">
-          <label className="block text-gray-700 mb-2">Leave Type</label>
+  
+      <form onSubmit={handleSubmit} className="leave-form">
+        <div className="form-group">
+          <label className="form-label">
+            <span className="label-icon">📋</span>
+            Leave Type
+          </label>
           <select
             value={formData.leave_type}
             onChange={(e) => setFormData({ ...formData, leave_type: e.target.value })}
-            className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="form-select"
             required
           >
             <option value="casual_leave">Casual Leave</option>
@@ -68,52 +73,82 @@ export default function ApplyLeave() {
             )}
           </select>
         </div>
-
-        <div className="grid grid-cols-2 gap-4 mb-4">
-          <div>
-            <label className="block text-gray-700 mb-2">Start Date</label>
+  
+        <div className="dates-grid">
+          <div className="form-group">
+            <label className="form-label">
+              <span className="label-icon">📅</span>
+              Start Date
+            </label>
             <input
               type="date"
               value={formData.start_date}
               onChange={(e) => setFormData({ ...formData, start_date: e.target.value })}
-              className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="form-input"
               required
             />
           </div>
-
-          <div>
-            <label className="block text-gray-700 mb-2">End Date</label>
+  
+          <div className="form-group">
+            <label className="form-label">
+              <span className="label-icon">📅</span>
+              End Date
+            </label>
             <input
               type="date"
               value={formData.end_date}
               min={formData.start_date}
               onChange={(e) => setFormData({ ...formData, end_date: e.target.value })}
-              className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="form-input"
               required
             />
           </div>
         </div>
-
-        <div className="mb-6">
-          <label className="block text-gray-700 mb-2">Reason</label>
+  
+        <div className="form-group">
+          <label className="form-label">
+            <span className="label-icon">💬</span>
+            Reason
+          </label>
           <textarea
             value={formData.reason}
             onChange={(e) => setFormData({ ...formData, reason: e.target.value })}
-            className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-            rows="4"
+            className="form-textarea"
             placeholder="Please provide a reason for your leave..."
             required
           ></textarea>
         </div>
-
+  
         <button
           type="submit"
           disabled={loading}
-          className="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition duration-200 disabled:bg-gray-400"
+          className="submit-button"
         >
-          {loading ? 'Submitting...' : 'Submit Leave Request'}
+          {loading ? (
+            <>
+              <span className="button-spinner"></span>
+              Submitting...
+            </>
+          ) : (
+            <>
+              <span className="button-icon"></span>
+              Submit Leave Request
+            </>
+          )}
         </button>
       </form>
+  
+      <div className="info-box">
+        <div className="info-title">
+          <span>ℹ️</span>
+          Important Notes
+        </div>
+        <ul className="info-list">
+          <li>Leave requests are subject to manager approval</li>
+          <li>Please apply for leave at least 2 days in advance</li>
+          <li>Check your leave balance before applying</li>
+        </ul>
+      </div>
     </div>
   );
 }

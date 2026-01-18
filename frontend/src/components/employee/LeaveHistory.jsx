@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import api from '../../services/api';
+import './EmployeeComponents.css';
 
 export default function LeaveHistory() {
   const [history, setHistory] = useState([]);
@@ -47,67 +48,69 @@ export default function LeaveHistory() {
   }
 
   return (
-    <div className="bg-white rounded-lg shadow-md p-6">
-      <h2 className="text-2xl font-bold mb-6">Leave History</h2>
-
-      {history.length === 0 ? (
-        <p className="text-gray-500 text-center py-8">No leave requests found</p>
-      ) : (
-        <div className="overflow-x-auto">
-          <table className="min-w-full">
-            <thead className="bg-gray-50">
+    <div className="leave-history-container">
+      <div className="history-header">
+        <h2 className="history-title">📋 Leave History</h2>
+      </div>
+  
+      {loading && (
+        <div className="loading-state">
+          <div className="loading-spinner"></div>
+          <p>Loading leave history...</p>
+        </div>
+      )}
+  
+      {error && (
+        <div className="error-state">
+          {error}
+        </div>
+      )}
+  
+      {!loading && !error && history.length === 0 && (
+        <div className="empty-state">
+          <div className="empty-icon">📭</div>
+          <p>No leave requests found</p>
+        </div>
+      )}
+  
+      {!loading && !error && history.length > 0 && (
+        <div className="history-table-wrapper">
+          <table className="history-table">
+            <thead>
               <tr>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
-                  Leave Type
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
-                  Start Date
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
-                  End Date
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
-                  Days
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
-                  Reason
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
-                  Status
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
-                  Applied On
-                </th>
+                <th>Leave Type</th>
+                <th>Start Date</th>
+                <th>End Date</th>
+                <th>Days</th>
+                <th>Reason</th>
+                <th>Status</th>
+                <th>Applied On</th>
               </tr>
             </thead>
-            <tbody className="bg-white divide-y divide-gray-200">
+            <tbody>
               {history.map((item) => (
-                <tr key={item.id} className="hover:bg-gray-50">
-                  <td className="px-6 py-4 whitespace-nowrap">
+                <tr key={item.id}>
+                  <td className="leave-type-cell">
                     {formatLeaveType(item.leave_type)}
                   </td>
-                  <td className="px-6 py-4 whitespace-nowrap">
+                  <td className="date-cell">
                     {new Date(item.start_date).toLocaleDateString()}
                   </td>
-                  <td className="px-6 py-4 whitespace-nowrap">
+                  <td className="date-cell">
                     {new Date(item.end_date).toLocaleDateString()}
                   </td>
-                  <td className="px-6 py-4 whitespace-nowrap">{item.days_count}</td>
-                  <td className="px-6 py-4">
-                    <div className="max-w-xs truncate" title={item.reason}>
+                  <td className="days-cell">{item.days_count}</td>
+                  <td className="reason-cell">
+                    <div className="reason-text" title={item.reason}>
                       {item.reason}
                     </div>
                   </td>
-                  <td className="px-6 py-4 whitespace-nowrap">
-                    <span
-                      className={`px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded-full ${getStatusBadge(
-                        item.status
-                      )}`}
-                    >
+                  <td>
+                    <span className={`status-badge status-${item.status}`}>
                       {item.status.toUpperCase()}
                     </span>
                   </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                  <td className="applied-date-cell">
                     {new Date(item.created_at).toLocaleDateString()}
                   </td>
                 </tr>

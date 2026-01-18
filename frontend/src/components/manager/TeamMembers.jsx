@@ -1,6 +1,7 @@
 // src/components/manager/TeamMembers.jsx
 import React, { useState, useEffect } from 'react';
 import api from '../../services/api';
+import './TeamMembers.css';
 
 export default function TeamMembers() {
   const [members, setMembers] = useState([]);
@@ -21,42 +22,66 @@ export default function TeamMembers() {
     }
   };
 
-  if (loading) return <div className="text-center py-8">Loading...</div>;
+  if (loading) {
+    return (
+      <div className="loading-container">
+        <div className="spinner-large"></div>
+        <p>Loading team members...</p>
+      </div>
+    );
+  }
 
   return (
-    <div className="bg-white rounded-lg shadow-md p-6">
-      <h2 className="text-2xl font-bold mb-6">My Team Members</h2>
+    <div className="team-members-container">
+      <div className="team-header">
+        <h2 className="team-title">
+          <span>👥</span> My Team
+        </h2>
+        <div className="team-count">
+          {members.length} Member{members.length !== 1 ? 's' : ''}
+        </div>
+      </div>
 
       {members.length === 0 ? (
-        <p className="text-gray-500 text-center py-8">
-          No team members assigned yet
-        </p>
+        <div className="empty-state">
+          <div className="empty-icon">👥</div>
+          <h3>No team members yet</h3>
+          <p>Team members will appear here once assigned</p>
+        </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="team-grid">
           {members.map((member) => (
-            <div
-              key={member.id}
-              className="border rounded-lg p-4 hover:shadow-md transition"
-            >
-              <div className="flex items-center gap-3">
-                <div className="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold text-xl">
-                  {member.full_name.charAt(0)}
+            <div key={member.id} className="member-card">
+              <div className="member-header">
+                <div className="member-avatar-large">
+                  {member.full_name.charAt(0).toUpperCase()}
                 </div>
-                <div>
-                  <h3 className="font-semibold">{member.full_name}</h3>
-                  <p className="text-sm text-gray-600">{member.employee_id}</p>
+                <div className="member-info">
+                  <h3 className="member-name">{member.full_name}</h3>
+                  <p className="member-id">ID: {member.employee_id}</p>
                 </div>
               </div>
-              <div className="mt-3">
-                <p className="text-sm text-gray-600">
-                  <span className="font-medium">Email:</span> {member.email}
-                </p>
-                <p className="text-sm text-gray-600">
-                  <span className="font-medium">Role:</span>{' '}
-                  <span className="px-2 py-1 text-xs rounded-full bg-blue-100 text-blue-800">
-                    {member.role}
-                  </span>
-                </p>
+
+              <div className="member-details">
+                <div className="detail-row">
+                  <div className="detail-icon">📧</div>
+                  <div className="detail-content">
+                    <div className="detail-label">Email</div>
+                    <div className="detail-value">{member.email}</div>
+                  </div>
+                </div>
+
+                <div className="detail-row">
+                  <div className="detail-icon">💼</div>
+                  <div className="detail-content">
+                    <div className="detail-label">Role</div>
+                    <div className="detail-value">
+                      <span className={`role-badge ${member.role}`}>
+                        {member.role}
+                      </span>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           ))}

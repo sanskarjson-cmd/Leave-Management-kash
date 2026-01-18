@@ -1,0 +1,401 @@
+/* Leave Balance Styles */
+
+.balance-container {
+    animation: fadeIn 0.4s ease-out;
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  .balance-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+  
+  .balance-title {
+    font-size: 2rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+  }
+  
+  .balance-subtitle {
+    color: #6b7280;
+    font-size: 1rem;
+  }
+  
+  .loading-state,
+  .error-state {
+    text-align: center;
+    padding: 4rem 2rem;
+  }
+  
+  .loading-spinner {
+    width: 60px;
+    height: 60px;
+    border: 4px solid #f3f4f6;
+    border-top-color: #3b82f6;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 1rem;
+  }
+  
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+  
+  .error-state {
+    background: #fee2e2;
+    border: 2px solid #fecaca;
+    color: #991b1b;
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+  }
+  
+  /* Balance Cards Grid */
+  .balance-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+  
+  .balance-card {
+    position: relative;
+    padding: 2rem;
+    border-radius: 1.25rem;
+    color: white;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    transition: all 0.4s;
+    animation: scaleIn 0.5s ease-out backwards;
+  }
+  
+  .balance-card:nth-child(1) {
+    animation-delay: 0.1s;
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  }
+  
+  .balance-card:nth-child(2) {
+    animation-delay: 0.2s;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  }
+  
+  .balance-card:nth-child(3) {
+    animation-delay: 0.3s;
+    background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+  }
+  
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.9);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  
+  .balance-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.15) 0%, transparent 70%);
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  @keyframes float {
+    0%, 100% {
+      transform: translate(0, 0) rotate(0deg);
+    }
+    33% {
+      transform: translate(30px, -30px) rotate(10deg);
+    }
+    66% {
+      transform: translate(-20px, 20px) rotate(-10deg);
+    }
+  }
+  
+  .balance-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+  }
+  
+  .card-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+  }
+  
+  .card-header {
+    position: relative;
+    z-index: 1;
+  }
+  
+  .card-title {
+    font-size: 1.125rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    opacity: 0.95;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+  
+  .card-value {
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 0.75rem;
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  }
+  
+  .card-label {
+    font-size: 0.95rem;
+    opacity: 0.9;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+  }
+  
+  .card-extra {
+    font-size: 0.9rem;
+    opacity: 0.85;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  
+  .extra-badge {
+    padding: 0.25rem 0.75rem;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 9999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+  
+  /* Period Info Section */
+  .period-info {
+    background: white;
+    border-radius: 1rem;
+    padding: 2rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    animation: fadeInUp 0.5s ease-out 0.4s backwards;
+  }
+  
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .period-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+  
+  .period-icon {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+  }
+  
+  .period-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin: 0;
+  }
+  
+  .period-details {
+    display: grid;
+    gap: 1rem;
+  }
+  
+  .detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+    border-radius: 0.75rem;
+    transition: all 0.2s;
+  }
+  
+  .detail-row:hover {
+    background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+    transform: translateX(4px);
+  }
+  
+  .detail-label {
+    font-weight: 600;
+    color: #6b7280;
+    font-size: 0.95rem;
+  }
+  
+  .detail-value {
+    font-weight: 700;
+    color: #1f2937;
+    font-size: 1rem;
+  }
+  
+  /* Notes Section */
+  .notes-section {
+    margin-top: 1.5rem;
+    padding: 1.25rem;
+    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+    border-radius: 0.75rem;
+    border-left: 4px solid #3b82f6;
+  }
+  
+  .notes-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 700;
+    color: #1e40af;
+    margin-bottom: 0.75rem;
+    font-size: 0.95rem;
+  }
+  
+  .notes-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .notes-list li {
+    display: flex;
+    align-items: start;
+    gap: 0.5rem;
+    color: #1e40af;
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+  
+  .notes-list li::before {
+    content: '•';
+    font-weight: 700;
+    color: #3b82f6;
+    font-size: 1.25rem;
+    line-height: 1;
+  }
+  
+  /* Progress Bars */
+  .progress-section {
+    margin-top: 1.5rem;
+  }
+  
+  .progress-item {
+    margin-bottom: 1.25rem;
+  }
+  
+  .progress-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+  }
+  
+  .progress-label {
+    font-weight: 600;
+    color: #4b5563;
+    font-size: 0.9rem;
+  }
+  
+  .progress-value {
+    font-weight: 700;
+    color: #1f2937;
+    font-size: 0.9rem;
+  }
+  
+  .progress-bar {
+    height: 12px;
+    background: #e5e7eb;
+    border-radius: 9999px;
+    overflow: hidden;
+    position: relative;
+  }
+  
+  .progress-fill {
+    height: 100%;
+    border-radius: 9999px;
+    transition: width 1s ease-out;
+    background: linear-gradient(90deg, #3b82f6 0%, #2563eb 100%);
+    box-shadow: 0 2px 4px rgba(59, 130, 246, 0.3);
+    position: relative;
+  }
+  
+  .progress-fill::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    animation: shimmer 2s infinite;
+  }
+  
+  @keyframes shimmer {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(100%);
+    }
+  }
+  
+  /* Responsive */
+  @media (max-width: 768px) {
+    .balance-grid {
+      grid-template-columns: 1fr;
+    }
+  
+    .balance-title {
+      font-size: 1.5rem;
+    }
+  
+    .card-value {
+      font-size: 3rem;
+    }
+  
+    .period-info {
+      padding: 1.5rem;
+    }
+  
+    .detail-row {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+  }
+  
+  /* Glass Effect Variant */
+  .balance-card.glass {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }

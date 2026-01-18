@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import api from '../../services/api';
+import './HRComponents.css';
 
 export default function EmployeeList() {
   const [employees, setEmployees] = useState([]);
@@ -16,93 +17,99 @@ export default function EmployeeList() {
       const response = await api.get('/hr/employees');
       setEmployees(response.data);
     } catch (error) {
-      console.error('Error fetching employees:', error);
+      console.error(error);
     } finally {
       setLoading(false);
     }
   };
 
   const handleDeactivate = async (id) => {
-    if (window.confirm('Are you sure you want to deactivate this employee?')) {
+    if (window.confirm('Deactivate this employee?')) {
       try {
         await api.delete(`/hr/employees/${id}`);
         fetchEmployees();
-      } catch (error) {
-        console.error('Error deactivating employee:', error);
+      } catch {
         alert('Failed to deactivate employee');
       }
     }
   };
 
-  if (loading) return <div className="text-center py-8">Loading...</div>;
+  if (loading) {
+    return <div className="stats-wrapper">Loading...</div>;
+  }
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <nav className="bg-white shadow-sm mb-6">
-        <div className="max-w-7xl mx-auto px-4 py-4">
-          <div className="flex justify-between items-center">
-            <h1 className="text-2xl font-bold text-gray-800">Employee List</h1>
+    <div className="employee-list-wrapper">
+      <div className="employee-list-container">
+
+        <div className="list-header">
+          <div className="list-title-section">
+            <div className="list-icon">👥</div>
             <div>
-              <button
-                onClick={() => navigate('/hr')}
-                className="bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600 mr-2"
-              >
-                Back to Dashboard
-              </button>
-              <button
-                onClick={() => navigate('/hr/add-employee')}
-                className="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700"
-              >
-                Add Employee
-              </button>
+              <h1 className="list-title">Employees</h1>
+              <p className="list-count">{employees.length} total</p>
             </div>
           </div>
-        </div>
-      </nav>
 
-      <div className="max-w-7xl mx-auto px-4">
-        <div className="bg-white rounded-lg shadow-md overflow-hidden">
-          <table className="min-w-full divide-y divide-gray-200">
-            <thead className="bg-gray-50">
+          <div className="list-actions">
+            <button
+              className="btn-back"
+              onClick={() => navigate('/hr')}
+            >
+              Back
+            </button>
+
+            <button
+              className="btn-add-employee"
+              onClick={() => navigate('/hr/add-employee')}
+            >
+              + Add Employee
+            </button>
+          </div>
+        </div>
+
+        <div className="employees-table-wrapper">
+          <table className="employees-table">
+            <thead>
               <tr>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
-                  Employee ID
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
-                  Name
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
-                  Email
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
-                  Role
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
-                  Manager
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
-                  Actions
-                </th>
+                <th>ID</th>
+                <th>Employee</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Manager</th>
+                <th>Action</th>
               </tr>
             </thead>
-            <tbody className="bg-white divide-y divide-gray-200">
-              {employees.map((emp) => (
-                <tr key={emp.id} className="hover:bg-gray-50">
-                  <td className="px-6 py-4 whitespace-nowrap">{emp.employee_id}</td>
-                  <td className="px-6 py-4 whitespace-nowrap">{emp.full_name}</td>
-                  <td className="px-6 py-4 whitespace-nowrap">{emp.email}</td>
-                  <td className="px-6 py-4 whitespace-nowrap">
-                    <span className="px-2 py-1 text-xs font-semibold rounded-full bg-blue-100 text-blue-800">
-                      {emp.role}
-                    </span>
+
+            <tbody>
+              {employees.map(emp => (
+                <tr key={emp.id}>
+                  <td>{emp.employee_id}</td>
+
+                  <td>
+                    <div className="employee-cell">
+                      <div className="employee-avatar-small">
+                        {emp.full_name?.charAt(0)}
+                      </div>
+                      <div className="employee-info-cell">
+                        <span className="employee-name-cell">
+                          {emp.full_name}
+                        </span>
+                        <span className="employee-id-cell">
+                          #{emp.id}
+                        </span>
+                      </div>
+                    </div>
                   </td>
-                  <td className="px-6 py-4 whitespace-nowrap">
-                    {emp.manager_name || 'N/A'}
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap">
+
+                  <td>{emp.email}</td>
+                  <td>{emp.role}</td>
+                  <td>{emp.manager_name || 'N/A'}</td>
+
+                  <td>
                     <button
+                      className="btn-deactivate"
                       onClick={() => handleDeactivate(emp.id)}
-                      className="text-red-600 hover:text-red-900"
                     >
                       Deactivate
                     </button>
@@ -112,6 +119,7 @@ export default function EmployeeList() {
             </tbody>
           </table>
         </div>
+
       </div>
     </div>
   );

@@ -1,0 +1,305 @@
+/* Leave History Styles */
+
+.leave-history-container {
+    background: white;
+    border-radius: 1rem;
+    padding: 2rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    animation: fadeIn 0.4s ease-out;
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  .history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+  }
+  
+  .history-title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 0;
+  }
+  
+  .loading-state,
+  .error-state,
+  .empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: #6b7280;
+  }
+  
+  .error-state {
+    background: #fee2e2;
+    border: 2px solid #fecaca;
+    color: #991b1b;
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+  }
+  
+  .empty-state {
+    background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+    border-radius: 0.75rem;
+  }
+  
+  .empty-icon {
+    font-size: 5rem;
+    margin-bottom: 1rem;
+    opacity: 0.5;
+  }
+  
+  /* Modern Table */
+  .history-table-wrapper {
+    overflow-x: auto;
+    border-radius: 0.75rem;
+    box-shadow: 0 0 0 1px #e5e7eb;
+  }
+  
+  .history-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+  
+  .history-table thead {
+    background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+  }
+  
+  .history-table th {
+    padding: 1.25rem 1.5rem;
+    text-align: left;
+    font-weight: 700;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #374151;
+    border-bottom: 2px solid #e5e7eb;
+    white-space: nowrap;
+  }
+  
+  .history-table tbody tr {
+    transition: all 0.2s;
+    background: white;
+  }
+  
+  .history-table tbody tr:hover {
+    background: linear-gradient(135deg, #f9fafb 0%, #ffffff 100%);
+    transform: scale(1.01);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  }
+  
+  .history-table tbody tr:not(:last-child) {
+    border-bottom: 1px solid #f3f4f6;
+  }
+  
+  .history-table td {
+    padding: 1.25rem 1.5rem;
+    color: #1f2937;
+    font-size: 0.95rem;
+  }
+  
+  .leave-type-cell {
+    font-weight: 600;
+    color: #3b82f6;
+  }
+  
+  .date-cell {
+    color: #4b5563;
+    font-variant-numeric: tabular-nums;
+  }
+  
+  .days-cell {
+    font-weight: 700;
+    color: #1f2937;
+    text-align: center;
+  }
+  
+  .reason-cell {
+    max-width: 300px;
+  }
+  
+  .reason-text {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #6b7280;
+    line-height: 1.5;
+    cursor: help;
+    max-height: 3em; /* Fallback for non-webkit browsers */
+    word-wrap: break-word;
+  }
+  
+  .reason-text:hover {
+    color: #1f2937;
+  }
+  
+  /* Status Badges */
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.5rem 1rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: all 0.2s;
+  }
+  
+  .status-badge:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  }
+  
+  .status-pending {
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    color: #92400e;
+  }
+  
+  .status-approved {
+    background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+    color: #065f46;
+  }
+  
+  .status-rejected {
+    background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+    color: #991b1b;
+  }
+  
+  .applied-date-cell {
+    color: #9ca3af;
+    font-size: 0.85rem;
+  }
+  
+  /* Responsive Table */
+  @media (max-width: 1024px) {
+    .history-table th,
+    .history-table td {
+      padding: 1rem;
+      font-size: 0.875rem;
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .leave-history-container {
+      padding: 1.5rem;
+    }
+  
+    .history-table-wrapper {
+      border-radius: 0.5rem;
+    }
+  
+    .history-table {
+      font-size: 0.8rem;
+    }
+  
+    .history-table th,
+    .history-table td {
+      padding: 0.75rem 0.5rem;
+    }
+  
+    .history-table th {
+      font-size: 0.7rem;
+    }
+  
+    .reason-cell {
+      max-width: 150px;
+    }
+  
+    .status-badge {
+      padding: 0.375rem 0.75rem;
+      font-size: 0.7rem;
+    }
+  }
+  
+  /* Card View for Mobile */
+  @media (max-width: 640px) {
+    .history-table-wrapper {
+      display: none;
+    }
+  
+    .history-cards {
+      display: grid;
+      gap: 1rem;
+    }
+  
+    .history-card {
+      background: white;
+      border: 2px solid #e5e7eb;
+      border-radius: 0.75rem;
+      padding: 1.25rem;
+      transition: all 0.3s;
+    }
+  
+    .history-card:hover {
+      border-color: #3b82f6;
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+      transform: translateY(-2px);
+    }
+  
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      margin-bottom: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid #f3f4f6;
+    }
+  
+    .card-leave-type {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #3b82f6;
+    }
+  
+    .card-body {
+      display: grid;
+      gap: 0.75rem;
+    }
+  
+    .card-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.875rem;
+    }
+  
+    .card-label {
+      color: #6b7280;
+      font-weight: 600;
+    }
+  
+    .card-value {
+      color: #1f2937;
+      font-weight: 600;
+      text-align: right;
+    }
+  }
+  
+  /* Loading Spinner */
+  .loading-spinner {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    border: 4px solid #f3f4f6;
+    border-top-color: #3b82f6;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+  
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }

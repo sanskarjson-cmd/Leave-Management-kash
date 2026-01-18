@@ -1,11 +1,14 @@
+// src/components/manager/LeaveApprovals.jsx
 import React, { useState, useEffect } from 'react';
 import api from '../../services/api';
+import './LeaveApprovals.css';
 
-export default function LeaveApprovals() {
+export default function LeaveApprovals({ onApprovalChange }) {
   const [requests, setRequests] = useState([]);
   const [loading, setLoading] = useState(true);
   const [selectedRequest, setSelectedRequest] = useState(null);
   const [comments, setComments] = useState('');
+  const [processingId, setProcessingId] = useState(null);
 
   useEffect(() => {
     fetchRequests();
@@ -23,123 +26,206 @@ export default function LeaveApprovals() {
   };
 
   const handleApprove = async (id) => {
+    setProcessingId(id);
     try {
       await api.put(`/manager/approve-leave/${id}`, { comments });
-      alert('Leave approved successfully!');
+      alert('Leave approved successfully! ✅');
       setSelectedRequest(null);
       setComments('');
-      fetchRequests();
+      await fetchRequests();
+      
+      // Refresh dashboard stats
+      if (onApprovalChange) {
+        onApprovalChange();
+      }
     } catch (error) {
-      alert('Failed to approve leave');
+      alert('Failed to approve leave ❌');
+    } finally {
+      setProcessingId(null);
     }
   };
 
   const handleReject = async (id) => {
+    setProcessingId(id);
     try {
       await api.put(`/manager/reject-leave/${id}`, { comments });
-      alert('Leave rejected successfully!');
+      alert('Leave rejected successfully! ✅');
       setSelectedRequest(null);
       setComments('');
-      fetchRequests();
+      await fetchRequests();
+      
+      // Refresh dashboard stats
+      if (onApprovalChange) {
+        onApprovalChange();
+      }
     } catch (error) {
-      alert('Failed to reject leave');
+      alert('Failed to reject leave ❌');
+    } finally {
+      setProcessingId(null);
     }
   };
 
-  if (loading) return <div className="text-center py-8">Loading...</div>;
+  if (loading) {
+    return (
+      <div className="loading-container">
+        <div className="spinner-large"></div>
+        <p>Loading pending requests...</p>
+      </div>
+    );
+  }
 
   return (
-    <div className="bg-white rounded-lg shadow-md p-6">
-      <h2 className="text-2xl font-bold mb-6">Pending Leave Approvals</h2>
+    <div className="approvals-container">
+      <div className="approvals-header">
+        <h2 className="approvals-title">📋 Pending Leave Approvals</h2>
+        <div className="approvals-count">
+          {requests.length} {requests.length === 1 ? 'Request' : 'Requests'}
+        </div>
+      </div>
 
       {requests.length === 0 ? (
-        <p className="text-gray-500 text-center py-8">No pending leave requests</p>
+        <div className="empty-state">
+          <div className="empty-icon">✅</div>
+          <h3>All caught up!</h3>
+          <p>No pending leave requests at the moment.</p>
+        </div>
       ) : (
-        <div className="space-y-4">
+        <div className="approvals-grid">
           {requests.map((req) => (
             <div
               key={req.id}
-              className="border rounded-lg p-4 hover:shadow-md transition"
+              className={`approval-card ${selectedRequest === req.id ? 'expanded' : ''}`}
             >
-              <div className="flex justify-between items-start">
-                <div>
-                  <h3 className="font-semibold text-lg">{req.employee_name}</h3>
-                  <p className="text-sm text-gray-600">
-                    Employee ID: {req.employee_id}
-                  </p>
-                  <p className="text-sm text-gray-600 mt-2">
-                    <span className="font-medium">Leave Type:</span>{' '}
-                    {req.leave_type.replace('_', ' ').toUpperCase()}
-                  </p>
-                  <p className="text-sm text-gray-600">
-                    <span className="font-medium">Duration:</span>{' '}
-                    {new Date(req.start_date).toLocaleDateString()} -{' '}
-                    {new Date(req.end_date).toLocaleDateString()} ({req.days_count}{' '}
-                    days)
-                  </p>
-                  <p className="text-sm text-gray-600">
-                    <span className="font-medium">Reason:</span> {req.reason}
-                  </p>
-                  <p className="text-xs text-gray-500 mt-2">
-                    Applied on: {new Date(req.created_at).toLocaleString()}
-                  </p>
+              {/* Card Header */}
+              <div className="approval-header">
+                <div className="employee-section">
+                  <div className="employee-avatar">
+                    {req.employee_name.charAt(0).toUpperCase()}
+                  </div>
+                  <div className="employee-details">
+                    <h3 className="employee-name">{req.employee_name}</h3>
+                    <p className="employee-id">ID: {req.employee_id}</p>
+                  </div>
                 </div>
-
-                <div className="flex gap-2">
-                  <button
-                    onClick={() => setSelectedRequest(req.id)}
-                    className="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700"
-                  >
-                    Approve
-                  </button>
-                  <button
-                    onClick={() => {
-                      setSelectedRequest(req.id);
-                      setComments('');
-                    }}
-                    className="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700"
-                  >
-                    Reject
-                  </button>
+                <div className="leave-type-badge">
+                  {req.leave_type.replace('_', ' ')}
                 </div>
               </div>
 
-              {selectedRequest === req.id && (
-                <div className="mt-4 p-4 bg-gray-50 rounded">
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Comments (Optional)
-                  </label>
-                  <textarea
-                    value={comments}
-                    onChange={(e) => setComments(e.target.value)}
-                    className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                    rows="3"
-                  ></textarea>
-                  <div className="mt-3 flex gap-2">
-                    <button
-                      onClick={() => handleApprove(req.id)}
-                      className="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700"
-                    >
-                      Confirm Approve
-                    </button>
-                    <button
-                      onClick={() => handleReject(req.id)}
-                      className="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700"
-                    >
-                      Confirm Reject
-                    </button>
-                    <button
-                      onClick={() => {
-                        setSelectedRequest(null);
-                        setComments('');
-                      }}
-                      className="bg-gray-400 text-white px-4 py-2 rounded hover:bg-gray-500"
-                    >
-                      Cancel
-                    </button>
+              {/* Card Body */}
+              <div className="approval-body">
+                <div className="info-grid">
+                  <div className="info-item">
+                    <span className="info-icon">📅</span>
+                    <div className="info-content">
+                      <span className="info-label">Duration</span>
+                      <span className="info-value">
+                        {new Date(req.start_date).toLocaleDateString()} - {new Date(req.end_date).toLocaleDateString()}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="info-item">
+                    <span className="info-icon">⏱️</span>
+                    <div className="info-content">
+                      <span className="info-label">Days</span>
+                      <span className="info-value">{req.days_count} days</span>
+                    </div>
+                  </div>
+
+                  <div className="info-item full-width">
+                    <span className="info-icon">📝</span>
+                    <div className="info-content">
+                      <span className="info-label">Reason</span>
+                      <span className="info-value">{req.reason}</span>
+                    </div>
+                  </div>
+
+                  <div className="info-item full-width">
+                    <span className="info-icon">🕐</span>
+                    <div className="info-content">
+                      <span className="info-label">Applied On</span>
+                      <span className="info-value">
+                        {new Date(req.created_at).toLocaleString()}
+                      </span>
+                    </div>
                   </div>
                 </div>
-              )}
+
+                {/* Quick Actions */}
+                {selectedRequest !== req.id && (
+                  <div className="quick-actions">
+                    <button
+                      onClick={() => setSelectedRequest(req.id)}
+                      className="action-btn approve-btn"
+                      disabled={processingId === req.id}
+                    >
+                      {processingId === req.id ? '⏳' : '✓'} Approve
+                    </button>
+                    <button
+                      onClick={() => setSelectedRequest(req.id)}
+                      className="action-btn reject-btn"
+                      disabled={processingId === req.id}
+                    >
+                      {processingId === req.id ? '⏳' : '✕'} Reject
+                    </button>
+                  </div>
+                )}
+
+                {/* Comments Section */}
+                {selectedRequest === req.id && (
+                  <div className="comments-section">
+                    <label className="comments-label">
+                      💬 Add Comments (Optional)
+                    </label>
+                    <textarea
+                      value={comments}
+                      onChange={(e) => setComments(e.target.value)}
+                      className="comments-input"
+                      rows="3"
+                      placeholder="Add any comments or notes..."
+                    ></textarea>
+                    <div className="final-actions">
+                      <button
+                        onClick={() => handleApprove(req.id)}
+                        disabled={processingId === req.id}
+                        className="final-btn approve-final"
+                      >
+                        {processingId === req.id ? (
+                          <>
+                            <span className="spinner-small"></span> Processing...
+                          </>
+                        ) : (
+                          <>✓ Confirm Approve</>
+                        )}
+                      </button>
+                      <button
+                        onClick={() => handleReject(req.id)}
+                        disabled={processingId === req.id}
+                        className="final-btn reject-final"
+                      >
+                        {processingId === req.id ? (
+                          <>
+                            <span className="spinner-small"></span> Processing...
+                          </>
+                        ) : (
+                          <>✕ Confirm Reject</>
+                        )}
+                      </button>
+                      <button
+                        onClick={() => {
+                          setSelectedRequest(null);
+                          setComments('');
+                        }}
+                        className="final-btn cancel-btn"
+                        disabled={processingId === req.id}
+                      >
+                        ↩ Cancel
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
             </div>
           ))}
         </div>
